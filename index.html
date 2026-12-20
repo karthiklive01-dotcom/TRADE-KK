@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#03050a" />
+    <title>Trade KK — KARTHIK 09 · Live Market Charts, Global Deals &amp; AI Robot</title>
+    <meta
+      name="description"
+      content="Trade KK by KARTHIK 09: Real-time live market charts, global market deals, economic calendar (IST), CPI explainer, and a multilingual speaking KK Robot & AI Assistant in English, Telugu, and Hindi."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <div id="top"></div>
+    <div class="aurora-bg" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+    <div class="bg-grid" aria-hidden="true"></div>
+
+    <!-- Real-Time Market Ticker Tape (TradingView) -->
+    <div class="tv-tape-bar" aria-label="Live market prices ticker">
+      <div id="tvTickerTape" class="tv-tape-inner"></div>
+    </div>
+
+    <!-- Sleek Floating Glass Topbar -->
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="logo" href="#top" aria-label="Trade KK Home">
+          <div class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 88 62" class="karthik-svg">
+              <defs>
+                <linearGradient id="brandGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ffe58a" />
+                  <stop offset="100%" stop-color="#f5b301" />
+                </linearGradient>
+              </defs>
+              <rect width="88" height="62" rx="12" fill="#070c16" />
+              <text x="44" y="34" text-anchor="middle" fill="url(#brandGold)" font-family="Sora, sans-serif" font-weight="800" font-size="26" letter-spacing="1">09</text>
+              <line x1="18" y1="41" x2="70" y2="41" stroke="rgba(255,255,255,0.16)" stroke-width="1" stroke-dasharray="2 2"/>
+              <text x="44" y="53" text-anchor="middle" fill="#e5eefb" font-family="Sora, sans-serif" font-weight="700" font-size="8.2" letter-spacing="2.6">KARTHIK</text>
+            </svg>
+          </div>
+          <div class="logo-text">
+            <span class="logo-name en">Trade <span>KK</span></span>
+            <span class="logo-sub en" id="logoSub">KARTHIK 09 · LIVE TERMINAL</span>
+          </div>
+        </a>
+
+        <nav class="nav" aria-label="Main navigation">
+          <a href="#live-chart" data-i18n="nav.chart">Live Chart</a>
+          <a href="#global-news" data-i18n="nav.global">Global Deals</a>
+          <a href="#week" data-i18n="nav.week">This Week</a>
+          <a href="#cpi" data-i18n="nav.cpi">CPI Guide</a>
+          <a href="#community" data-i18n="nav.community">Community</a>
+          <a href="#contact" data-i18n="nav.contact">Contact</a>
+        </nav>
+
+        <div class="topbar-right">
+          <div class="lang-switch" role="group" aria-label="Select Language">
+            <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-btn" data-lang="te" aria-pressed="false">తెలుగు</button>
+            <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिन्दी</button>
+          </div>
+          <span class="free-badge en" data-i18n="nav.free">FREE</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Modern Bento Hero -->
+      <section class="wrap hero-section">
+        <div class="hero-bento" id="hero">
+          <div class="hero-main glass-panel">
+            <canvas id="candleCanvas" aria-hidden="true"></canvas>
+            <div class="hero-shade" aria-hidden="true"></div>
+
+            <div class="hero-main-inner">
+              <div class="status-row">
+                <div class="today-pill">
+                  <span class="pulse-dot" aria-hidden="true"></span>
+                  <span id="todayLabel">Today · Sunday, 20 Dec 2026</span>
+                </div>
+                <div class="clock-pill mono" id="istClock">--:-- IST</div>
+              </div>
+
+              <h1 id="heroTitle">
+                Global Markets &amp; <span class="gold-grad">Live News Radar</span>
+              </h1>
+
+              <p class="hero-lead" id="heroLead">
+                Since today is Sunday, both Indian and US markets are closed. This week's biggest catalyst hits Wednesday at 7:00 PM IST — US PCE Inflation + GDP. Explore live charts, breaking international deals, and hear KK Robot aloud in English, Telugu, or Hindi.
+              </p>
+
+              <div class="hero-cta">
+                <a href="#live-chart" class="btn btn-primary">
+                  <span aria-hidden="true">📈</span>
+                  <span data-i18n="hero.openChart">Open Live Chart</span>
+                </a>
+                <button type="button" class="btn btn-glass" id="heroAskAiBtn">
+                  <span class="ai-spark" aria-hidden="true">✦</span>
+                  <span data-i18n="hero.askAi">Ask KK AI</span>
+                </button>
+                <a
+                  class="btn btn-green-soft"
+                  href="https://chat.whatsapp.com/GfkEbxM6JBU2U6Hx9CTkN7?s=cl&p=i&mlu=4&ilr=4"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span data-i18n="hero.whatsapp">WhatsApp</span> ↗
+                </a>
+                <a
+                  class="btn btn-red-soft"
+                  href="https://www.youtube.com/@KKT_09"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span data-i18n="hero.youtube">YouTube</span> ↗
+                </a>
+              </div>
+
+              <div class="kpi-row">
+                <div class="kpi-card hot">
+                  <span class="kpi-lbl" data-i18n="count.nextLabel">Next Big News In</span>
+                  <span class="kpi-val mono" id="countdown">--d --h --m --s</span>
+                </div>
+                <div class="kpi-card">
+                  <span class="kpi-lbl" data-i18n="count.openLabel">India Market Open</span>
+                  <span class="kpi-val mono" data-i18n="count.openVal">Mon 9:15 AM IST</span>
+                </div>
+                <div class="kpi-card">
+                  <span class="kpi-lbl" data-i18n="count.highLabel">High Impact Event</span>
+                  <span class="kpi-val mono" data-i18n="count.highVal">Wed 7:00 PM IST</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Bento Card: KK Voice Studio -->
+          <div class="voice-card glass-panel">
+            <div class="voice-card-top">
+              <div class="voice-brand">
+                <span class="status-dot-live" aria-hidden="true"></span>
+                <span class="en" id="bubbleHead">KK ROBOT · SPEAKS ENGLISH</span>
+              </div>
+              <span class="voice-chip mono">NEURAL TTS</span>
+            </div>
+
+            <div class="voice-stage">
+              <div class="robot-wrap" aria-hidden="true">
+                <svg class="robot" viewBox="0 0 200 210" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#1e3c68" />
+                      <stop offset="100%" stop-color="#0b1526" />
+                    </linearGradient>
+                    <linearGradient id="visorGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#050b14" />
+                      <stop offset="100%" stop-color="#0d1e38" />
+                    </linearGradient>
+                  </defs>
+                  <line x1="100" y1="30" x2="100" y2="14" stroke="#f5b301" stroke-width="4" stroke-linecap="round" />
+                  <circle cx="100" cy="11" r="7" fill="#ffd34d" class="ant-orb" />
+                  <g class="arm-left">
+                    <rect x="26" y="114" width="22" height="52" rx="11" fill="#122845" stroke="rgba(255,255,255,0.16)" stroke-width="2" />
+                    <circle cx="37" cy="168" r="9" fill="#0d2038" stroke="#f5b301" stroke-width="2" />
+                  </g>
+                  <g class="arm-right">
+                    <rect x="152" y="110" width="22" height="54" rx="11" fill="#122845" stroke="rgba(255,255,255,0.16)" stroke-width="2" />
+                    <circle cx="163" cy="166" r="9" fill="#0d2038" stroke="#f5b301" stroke-width="2" />
+                  </g>
+                  <rect x="44" y="30" width="112" height="72" rx="22" fill="url(#bodyGrad)" stroke="rgba(255,255,255,0.18)" stroke-width="2" />
+                  <rect x="33" y="54" width="11" height="24" rx="5" fill="#f5b301" />
+                  <rect x="156" y="54" width="11" height="24" rx="5" fill="#f5b301" />
+                  <rect x="57" y="42" width="86" height="48" rx="14" fill="url(#visorGrad)" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" />
+                  <g class="robot-eyes">
+                    <ellipse cx="81" cy="61" rx="8.5" ry="9" fill="#f5b301" />
+                    <ellipse cx="119" cy="61" rx="8.5" ry="9" fill="#f5b301" />
+                    <circle cx="84" cy="58" r="2.6" fill="#fff7d1" />
+                    <circle cx="122" cy="58" r="2.6" fill="#fff7d1" />
+                  </g>
+                  <rect class="robot-mouth" x="85" y="76" width="30" height="7" rx="3.5" fill="#12c48b" />
+                  <rect x="86" y="102" width="28" height="10" rx="4" fill="#0a1628" />
+                  <rect x="48" y="110" width="104" height="74" rx="22" fill="url(#bodyGrad)" stroke="rgba(255,255,255,0.18)" stroke-width="2" />
+                  <rect x="66" y="128" width="68" height="38" rx="10" fill="#050b14" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" />
+                  <rect class="chest-bar cb1" x="78" y="142" width="10" height="18" rx="3" fill="#12c48b" />
+                  <rect class="chest-bar cb2" x="95" y="135" width="10" height="25" rx="3" fill="#f5b301" />
+                  <rect class="chest-bar cb3" x="112" y="145" width="10" height="15" rx="3" fill="#ff4655" />
+                  <rect x="64" y="184" width="26" height="12" rx="6" fill="#0e223d" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" />
+                  <rect x="110" y="184" width="26" height="12" rx="6" fill="#0e223d" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" />
+                </svg>
+              </div>
+              <div class="eq" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <div class="voice-quote" role="status" aria-live="polite">
+              <p id="bubbleText">
+                Hello! I'm KK Robot. I explain today's market news, big international deals, and which days need caution — aloud in English, Telugu, or Hindi. Tap below to listen!
+              </p>
+            </div>
+
+            <div class="hero-robot-actions">
+              <button type="button" class="listen-btn play-btn" data-track="today">
+                <span class="play-icon" aria-hidden="true">▶</span>
+                <span data-i18n="hero.listenBtn">Listen to Today's Briefing</span>
+              </button>
+              <button type="button" class="brief-btn" id="autoBriefBtn" title="Auto-play full daily briefing">
+                <span aria-hidden="true">⚡</span>
+                <span data-i18n="hero.autoBrief">Auto Brief</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- REAL-TIME LIVE MARKET CHART SECTION -->
+      <section class="wrap section" id="live-chart">
+        <div class="section-head chart-head">
+          <div>
+            <div class="eyebrow-row">
+              <span class="live-pill">
+                <span class="pulse-green" aria-hidden="true"></span>
+                <span data-i18n="chart.liveBadge">REAL-TIME MARKET DATA</span>
+              </span>
+              <span class="news-updated mono" id="activeSymbolLabel">OANDA:XAUUSD · 1H</span>
+            </div>
+            <h2 data-i18n="chart.title">Live Market Graph</h2>
+            <p class="section-sub" data-i18n="chart.sub">
+              Interactive real-time candlestick chart powered by TradingView. Switch between Gold, Bitcoin, Nasdaq, S&amp;P 500, Crude Oil, USD/INR, and India ETF — zoom, pan, or draw levels live.
+            </p>
+          </div>
+          <div class="chart-tf-row" id="chartTimeframeRow" role="group" aria-label="Chart timeframe">
+            <button type="button" class="tf-btn mono" data-tf="15">15m</button>
+            <button type="button" class="tf-btn mono active" data-tf="60">1H</button>
+            <button type="button" class="tf-btn mono" data-tf="240">4H</button>
+            <button type="button" class="tf-btn mono" data-tf="D">1D</button>
+            <button type="button" class="tf-btn mono" data-tf="W">1W</button>
+          </div>
+        </div>
+
+        <div class="chart-shell glass-panel">
+          <div class="symbol-tabs" id="chartSymbolTabs" role="tablist" aria-label="Market symbols">
+            <button type="button" class="sym-btn active" data-sym="OANDA:XAUUSD" data-label="Gold (XAU/USD)">Gold</button>
+            <button type="button" class="sym-btn" data-sym="BINANCE:BTCUSDT" data-label="Bitcoin (BTC/USDT)">Bitcoin</button>
+            <button type="button" class="sym-btn" data-sym="NASDAQ:NDX" data-label="Nasdaq 100">Nasdaq 100</button>
+            <button type="button" class="sym-btn" data-sym="AMEX:SPY" data-label="S&amp;P 500 (SPY)">S&amp;P 500</button>
+            <button type="button" class="sym-btn" data-sym="FX_IDC:USDINR" data-label="USD / INR">USD/INR</button>
+            <button type="button" class="sym-btn" data-sym="TVC:USOIL" data-label="Crude Oil (WTI)">Crude Oil</button>
+            <button type="button" class="sym-btn" data-sym="AMEX:INDA" data-label="India MSCI (INDA)">India ETF</button>
+            <button type="button" class="sym-btn" data-sym="TVC:SILVER" data-label="Silver (XAG/USD)">Silver</button>
+          </div>
+
+          <div class="chart-frame-wrap">
+            <div id="tvChartContainer" class="tv-chart-box"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live International Market News & Big Deals -->
+      <section class="wrap section" id="global-news">
+        <div class="section-head global-head">
+          <div>
+            <div class="eyebrow-row">
+              <span class="live-pill" id="newsSourcePill">
+                <span class="pulse-green" aria-hidden="true"></span>
+                <span id="newsSourceText">LIVE RADAR</span>
+              </span>
+              <span class="news-updated mono" id="newsUpdatedAt">Auto-updates every 5m</span>
+            </div>
+            <h2 data-i18n="global.title">International Markets &amp; Big Deals</h2>
+            <p class="section-sub" data-i18n="global.sub">
+              Real-time corporate M&amp;A deals, central bank decisions, US/Europe/Asia/India movers, commodities &amp; crypto — auto-refreshes continuously. Tap Read Aloud for KK Robot to speak any story.
+            </p>
+          </div>
+          <div class="global-actions">
+            <button type="button" class="btn btn-glass btn-sm" id="readTopDealsBtn">
+              <span aria-hidden="true">🔊</span>
+              <span data-i18n="global.readTopDeals">Brief Top Deals</span>
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="refreshNewsBtn">
+              <span class="spin-icon" aria-hidden="true">↻</span>
+              <span data-i18n="global.refresh">Refresh</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="news-toolbar">
+          <div class="chip-row" id="newsFilterRow" role="tablist" aria-label="News category filters"></div>
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="newsSearchInput" placeholder="Search deals, Gold, Fed, Bitcoin..." />
+          </div>
+        </div>
+
+        <div class="news-grid" id="globalNewsGrid"></div>
+      </section>
+
+      <!-- Weekly Important News -->
+      <section class="wrap section" id="week">
+        <div class="section-head">
+          <h2 data-i18n="week.title">This Week's Important News</h2>
+          <p class="section-sub" data-i18n="week.sub">
+            21–25 December 2026 · All timings in India Standard Time (IST). Tap "Robot, explain" on any event for a clear voice breakdown in English, Telugu, or Hindi.
+          </p>
+        </div>
+        <div class="day-list" id="dayList"></div>
+      </section>
+
+      <!-- Trust Strip -->
+      <section class="wrap section trust-section" aria-label="Platform highlights">
+        <div class="trust">
+          <div class="trust-card glass-panel">
+            <div class="trust-icon green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <div>
+              <h3 data-i18n="trust.t1Title">Real News Only</h3>
+              <p data-i18n="trust.t1Desc">No fake hype — only source-verified timings and international market news.</p>
+            </div>
+          </div>
+
+          <div class="trust-card glass-panel">
+            <div class="trust-icon gold" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <h3 data-i18n="trust.t2Title">Live Auto-Update</h3>
+              <p data-i18n="trust.t2Desc">Continuous global updates covering India, US, Europe, Asia, Gold &amp; Crypto.</p>
+            </div>
+          </div>
+
+          <div class="trust-card glass-panel">
+            <div class="trust-icon blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
+            <div>
+              <h3 data-i18n="trust.t3Title">Free for Everyone</h3>
+              <p data-i18n="trust.t3Desc">Live charts, speaking AI Robot &amp; chatbot in English, Telugu &amp; Hindi — 100% free.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CPI Explainer -->
+      <section class="wrap section" id="cpi">
+        <div class="section-head">
+          <h2 data-i18n="cpi.title">What is CPI News?</h2>
+          <p class="section-sub" data-i18n="cpi.sub">
+            Understand why markets move sharply on CPI day. Next India CPI: 12 Jan 2027, 4:00 PM IST.
+          </p>
+        </div>
+
+        <div class="cpi-card glass-panel">
+          <div class="cpi-big en">
+            <div class="cpi-letters">CPI</div>
+            <div class="cpi-full">CONSUMER PRICE INDEX</div>
+          </div>
+
+          <div class="cpi-body">
+            <p data-i18n="cpi.p1">
+              CPI measures how much everyday prices of goods and services have risen. Higher prices mean higher inflation — which can push central banks to raise or hold interest rates higher.
+            </p>
+            <div class="flow" aria-label="CPI market impact flow">
+              <div class="flow-step" data-i18n="cpi.step1">CPI comes in Higher</div>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <div class="flow-step" data-i18n="cpi.step2">US Dollar Strengthens</div>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <div class="flow-step down" data-i18n="cpi.step3">Gold May Move Lower</div>
+            </div>
+            <p data-i18n="cpi.p2">
+              When CPI comes in lower than expected, the opposite tends to happen — supportive for Gold and risk assets. Knowing news timings before trading is essential.
+            </p>
+            <button type="button" class="play-btn" data-track="cpi">
+              <span class="play-icon" aria-hidden="true">▶</span>
+              <span data-i18n="cpi.btn">Robot, explain — About CPI</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Community Hub -->
+      <section class="wrap section" id="community">
+        <div class="community-card glass-panel">
+          <div class="community-head">
+            <h2 data-i18n="community.title">Join the Trade KK Family</h2>
+            <p data-i18n="community.sub">
+              Important news timings, Gold &amp; Bitcoin levels, free trading tools — explained clearly and free for everyone. Pick your favorite platform and join with one tap.
+            </p>
+          </div>
+          <div class="comm-grid" id="commGrid"></div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section class="wrap section" id="contact">
+        <div class="section-head">
+          <h2 data-i18n="contact.title">Contact</h2>
+          <p class="section-sub" data-i18n="contact.sub">
+            Have a doubt or want to join a group? Reach out directly using the buttons below.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card glass-panel">
+            <h3 data-i18n="contact.leftTitle">Chat in the WhatsApp Group</h3>
+            <p data-i18n="contact.leftDesc">
+              Get instant news alerts, Gold &amp; Bitcoin chart discussions, and live session reminders directly from the Trade KK community.
+            </p>
+            <a
+              class="btn btn-primary"
+              href="https://chat.whatsapp.com/GfkEbxM6JBU2U6Hx9CTkN7?s=cl&p=i&mlu=4&ilr=4"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span data-i18n="contact.joinWa">Join WhatsApp Group</span> ↗
+            </a>
+            <div class="quick-row">
+              <a class="pill-link" href="https://www.instagram.com/trade_telugu_kk_09" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+              <a class="pill-link" href="https://www.youtube.com/@KKT_09" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+              <a class="pill-link" href="https://discord.gg/3EdayeTDh" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+            </div>
+          </div>
+
+          <div class="contact-card glass-panel">
+            <div class="number-slot">
+              <div class="lbl mono" data-i18n="contact.numLabel">CONTACT NUMBER</div>
+              <a class="phone mono" href="tel:+918886993115">+91 88869 93115</a>
+              <p data-i18n="contact.numSub">Direct support for Trade KK community members &amp; live session info.</p>
+              <div class="num-actions">
+                <a class="btn btn-green-soft btn-sm" href="https://wa.me/918886993115" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="contact.waChat">WhatsApp Chat</span> ↗
+                </a>
+                <a class="btn btn-glass btn-sm" href="tel:+918886993115">
+                  <span data-i18n="contact.callNow">Call Now</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <div class="footer-brand">
+          <div class="logo-mark small" aria-hidden="true">
+            <svg viewBox="0 0 88 62" class="karthik-svg">
+              <rect width="88" height="62" rx="12" fill="#070c16" />
+              <text x="44" y="34" text-anchor="middle" fill="#f5b301" font-family="Sora, sans-serif" font-weight="800" font-size="25">09</text>
+              <line x1="18" y1="41" x2="70" y2="41" stroke="rgba(255,255,255,0.16)" stroke-width="1" stroke-dasharray="2 2"/>
+              <text x="44" y="53" text-anchor="middle" fill="#e5eefb" font-family="Sora, sans-serif" font-weight="700" font-size="8.2" letter-spacing="2.4">KARTHIK</text>
+            </svg>
+          </div>
+          <div>
+            <div class="logo-name en">Trade <span>KK</span></div>
+            <div class="footer-sub en">KARTHIK 09 · Global Trading Terminal · 2026</div>
+          </div>
+        </div>
+
+        <div class="footer-sources">
+          <div class="src-label" data-i18n="footer.sources">Calendar &amp; live feed sources:</div>
+          <div class="src-links">
+            <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">TradingView Live Charts ↗</a>
+            <a href="https://www.morningstar.com/news/dow-jones/202612183204/week-ahead-for-fx-bonds-low-liquidity-over-festive-period-could-bring-increased-volatility" target="_blank" rel="noopener noreferrer">Morningstar — Week Ahead ↗</a>
+            <a href="https://indiamacroindicators.co.in/india-economic-calendar" target="_blank" rel="noopener noreferrer">India Economic Calendar ↗</a>
+            <a href="https://www.cnbctv18.com/market/stock-market-holiday-bank-holidays-in-december-2026-check-when-nse-bse-will-remain-closed-20045549.htm" target="_blank" rel="noopener noreferrer">CNBC-TV18 — Market Holiday ↗</a>
+          </div>
+        </div>
+
+        <p class="disclaimer" data-i18n="footer.disclaimer">
+          For educational purposes only — not investment advice. News timings and market schedules may change; always confirm on official calendars before placing any trade. © 2026 Trade KK · KARTHIK 09
+        </p>
+      </div>
+    </footer>
+
+    <!-- Sticky Bottom KK Robot Player -->
+    <div class="player" id="player" role="region" aria-label="KK Robot player">
+      <div class="player-inner">
+        <div class="mini-robot" aria-hidden="true">
+          <svg viewBox="0 0 60 60">
+            <rect x="10" y="12" width="40" height="32" rx="10" fill="#122a47" stroke="#f5b301" stroke-width="2" />
+            <circle cx="22" cy="26" r="4" fill="#f5b301" />
+            <circle cx="38" cy="26" r="4" fill="#f5b301" />
+            <rect x="21" y="34" width="18" height="4" rx="2" fill="#12c48b" />
+          </svg>
+        </div>
+        <div class="player-meta">
+          <div class="player-title" id="pTitle">KK Robot</div>
+          <div class="player-sub" id="pSub">Ready to speak</div>
+          <div class="pbar-wrap"><div class="pbar" id="pBar"></div></div>
+        </div>
+        <div class="player-controls">
+          <button type="button" class="pbtn" id="pToggle" aria-label="Play or pause">❚❚</button>
+          <button type="button" class="pbtn close" id="pClose" aria-label="Close player">✕</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating AI Chatbot Launcher -->
+    <button type="button" class="chat-fab" id="chatFab" aria-label="Open KK AI Chatbot">
+      <span class="chat-fab-pulse" aria-hidden="true"></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        <path d="M9 10h.01" /><path d="M15 10h.01" /><path d="M9.5 14c.8.8 1.6 1 2.5 1s1.7-.2 2.5-1" />
+      </svg>
+      <span class="chat-fab-label en" data-i18n="chat.fab">KK AI</span>
+    </button>
+
+    <!-- AI Chatbot Drawer -->
+    <aside class="chat-drawer" id="chatDrawer" aria-label="KK AI Market Assistant" aria-hidden="true">
+      <div class="chat-head">
+        <div class="chat-head-left">
+          <div class="chat-avatar" aria-hidden="true">🤖</div>
+          <div>
+            <div class="chat-title">
+              <span data-i18n="chat.title">KK AI Market Assistant</span>
+              <span class="chat-engine-badge mono" id="chatEngineBadge">SMART AI</span>
+            </div>
+            <div class="chat-status" id="chatStatus">Speaks &amp; answers in English</div>
+          </div>
+        </div>
+        <div class="chat-head-actions">
+          <button type="button" class="icon-btn active" id="chatVoiceToggle" title="Auto-speak replies" aria-pressed="true">🔊</button>
+          <button type="button" class="icon-btn" id="chatClearBtn" title="Clear chat">🗑</button>
+          <button type="button" class="icon-btn" id="chatCloseBtn" aria-label="Close chat">✕</button>
+        </div>
+      </div>
+
+      <div class="chat-messages" id="chatMessages"></div>
+      <div class="chat-suggestions" id="chatSuggestions"></div>
+
+      <form class="chat-form" id="chatForm">
+        <button type="button" class="mic-btn" id="chatMicBtn" title="Speak your question" aria-label="Voice input">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+        </button>
+        <input type="text" id="chatInput" placeholder="Ask about deals, Gold, CPI, Nifty..." autocomplete="off" />
+        <button type="submit" class="send-btn" id="chatSendBtn" aria-label="Send message">➤</button>
+      </form>
+    </aside>
+
+    <!-- Mobile Fixed Bottom Nav (<=760px) -->
+    <nav class="appnav" aria-label="Mobile navigation">
+      <a href="#live-chart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        <span data-i18n="mob.chart">Chart</span>
+      </a>
+      <a href="#global-news">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span data-i18n="mob.global">Deals</span>
+      </a>
+      <a href="#week">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span data-i18n="mob.news">Week</span>
+      </a>
+      <a href="#community">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        <span data-i18n="mob.groups">Groups</span>
+      </a>
+      <a href="#contact">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span data-i18n="mob.contact">Contact</span>
+      </a>
+    </nav>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
